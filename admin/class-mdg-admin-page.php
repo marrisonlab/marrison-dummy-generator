@@ -19,7 +19,7 @@ class FPG_Admin_Page {
 
     public function add_admin_menu() {
         add_management_page(
-            'Fake Post Generator',
+            'Marrison Dummy Generator',
             'Fake Content',
             'manage_options',
             'fake-post-generator',
@@ -31,8 +31,8 @@ class FPG_Admin_Page {
         if ( 'tools_page_fake-post-generator' !== $hook ) {
             return;
         }
-        wp_enqueue_style( 'fpg-admin-css', FPG_PLUGIN_URL . 'admin/assets/css/fpg-admin.css', [], FPG_VERSION );
-        wp_enqueue_script( 'fpg-admin-js', FPG_PLUGIN_URL . 'admin/assets/js/fpg-admin.js', [ 'jquery' ], FPG_VERSION, true );
+        wp_enqueue_style( 'fpg-admin-css', FPG_PLUGIN_URL . 'admin/assets/css/mdg-admin.css', [], FPG_VERSION );
+        wp_enqueue_script( 'fpg-admin-js', FPG_PLUGIN_URL . 'admin/assets/js/mdg-admin.js', [ 'jquery' ], FPG_VERSION, true );
         
         // Passa dati al JS
         wp_localize_script( 'fpg-admin-js', 'fpg_ajax_obj', [
@@ -44,11 +44,11 @@ class FPG_Admin_Page {
     public function render_admin_page() {
         ?>
         <div class="wrap">
-            <h1><?php _e( 'Fake Post Generator', 'fake-post-generator' ); ?></h1>
-            <p><?php _e( 'Usa questo strumento per generare contenuti finti per testare il tuo sito. Il contenuto può essere cancellato in qualsiasi momento.', 'fake-post-generator' ); ?></p>
+            <h1><?php _e( 'Marrison Dummy Generator', 'marrison-dummy-generator' ); ?></h1>
+            <p><?php _e( 'Usa questo strumento per generare contenuti finti per testare il tuo sito. Il contenuto può essere cancellato in qualsiasi momento.', 'marrison-dummy-generator' ); ?></p>
 
             <div id="fpg-generator-panel" class="card">
-                <h2><?php _e( 'Genera Contenuti', 'fake-post-generator' ); ?></h2>
+                <h2><?php _e( 'Genera Contenuti', 'marrison-dummy-generator' ); ?></h2>
                 <form id="fpg-generate-form">
                     <table class="form-table">
                         <tbody>

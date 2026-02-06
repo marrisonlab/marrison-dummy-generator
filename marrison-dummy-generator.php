@@ -1,15 +1,17 @@
 <?php
 /**
- * Plugin Name:       Fake Post Generator
- * Plugin URI:        https://example.com/
+ * Plugin Name:       Marrison Dummy Generator
+ * Plugin URI:        https://github.com/marrisonlab/marrison-dummy-generator
  * Description:       Genera post e prodotti WooCommerce in modo massivo per scopi di test e sviluppo.
- * Version:           1.0.0
- * Author:            Senior WordPress Developer
- * Author URI:        https://example.com/
+ * Version:           1.0.1
+ * Author:            Angelo Marra
+ * Author URI:        https://marrisonlab.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       fake-post-generator
+ * Text Domain:       marrison-dummy-generator
  * Domain Path:       /languages
+ * Requires at least: 5.0
+ * Requires PHP:      7.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -17,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Definisco le costanti del plugin
-define( 'FPG_VERSION', '1.0.0' );
+define( 'FPG_VERSION', '1.0.1' );
 define( 'FPG_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FPG_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
@@ -43,6 +45,11 @@ final class Fake_Post_Generator {
         $this->includes();
         $this->init_classes();
 
+        // Initialize Updater
+        if ( is_admin() ) {
+            new MDG_Updater( __FILE__, 'marrisonlab', 'marrison-dummy-generator' );
+        }
+
         // Mostra una notifica se WooCommerce non è attivo
         if ( ! class_exists( 'WooCommerce' ) ) {
             add_action( 'admin_notices', [ $this, 'woocommerce_not_active_notice' ] );
@@ -50,9 +57,10 @@ final class Fake_Post_Generator {
     }
 
     private function includes() {
-        require_once FPG_PLUGIN_DIR . 'includes/class-fpg-generator.php';
-        require_once FPG_PLUGIN_DIR . 'admin/class-fpg-admin-page.php';
-        require_once FPG_PLUGIN_DIR . 'includes/class-fpg-ajax.php';
+        require_once FPG_PLUGIN_DIR . 'includes/class-mdg-generator.php';
+        require_once FPG_PLUGIN_DIR . 'admin/class-mdg-admin-page.php';
+        require_once FPG_PLUGIN_DIR . 'includes/class-mdg-ajax.php';
+        require_once FPG_PLUGIN_DIR . 'includes/class-mdg-updater.php';
     }
 
     private function init_classes() {
@@ -66,7 +74,7 @@ final class Fake_Post_Generator {
         if ( $screen && 'tools_page_fake-post-generator' === $screen->id ) {
             ?>
             <div class="notice notice-warning is-dismissible">
-                <p><?php _e( 'WooCommerce non è attivo. Le funzionalità di generazione prodotti sono disabilitate.', 'fake-post-generator' ); ?></p>
+                <p><?php _e( 'WooCommerce non è attivo. Le funzionalità di generazione prodotti sono disabilitate.', 'marrison-dummy-generator' ); ?></p>
             </div>
             <?php
         }
