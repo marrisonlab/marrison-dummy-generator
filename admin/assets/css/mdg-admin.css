@@ -1,0 +1,34 @@
+.fpg-progress-bar {
+    width: 100%;
+    background-color: #f3f3f3;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#fpg-progress-bar-inner {
+    width: 0%;
+    height: 20px;
+    background-color: #4caf50;
+    text-align: center;
+    line-height: 20px;
+    color: white;
+    transition: width 0.4s ease;
+}
+
+#fpg-delete-panel {
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.button.button-danger {
+    background: #d63638;
+    border-color: #b02a2c;
+    color: #fff;
+    text-shadow: none;
+}
+
+.button.button-danger:hover {
+    background: #b02a2c;
+    border-color: #8e2223;
+}
