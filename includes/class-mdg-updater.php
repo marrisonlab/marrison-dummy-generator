@@ -87,6 +87,10 @@ class MDG_Updater {
 			return $transient;
 		}
 
+		if ( empty( $transient->checked[ $this->get_plugin_slug() ] ) ) {
+			return $transient;
+		}
+
 		$release_info = $this->get_repo_release_info();
 
 		if ( ! $release_info ) {
